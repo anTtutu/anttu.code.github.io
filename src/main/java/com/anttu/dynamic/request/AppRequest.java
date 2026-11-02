@@ -1,5 +1,6 @@
 package com.anttu.dynamic.request;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -10,18 +11,15 @@ import lombok.Data;
  * @author：Anttu
  * @Date：1/11/2021 20:21
  */
+@Schema(description = "应用请求参数")
 @Data
 public class AppRequest {
-    /**
-     * 应用 id
-     */
+    @Schema(description = "应用 ID", example = "APP_20211101_XXXXXX")
     private String appId;
-    /**
-     * 应用密钥
-     */
+
+    @Schema(description = "应用密钥", example = "xxxxxxxxxxxxxxxx")
     private String appSecret;
-    /**
-     * 应用名称
-     */
+
+    @Schema(description = "应用名称", example = "my-service")
     private String appName;
 }

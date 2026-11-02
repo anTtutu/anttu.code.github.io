@@ -1,13 +1,11 @@
 package com.anttu.secret.rsa;
 
-import sun.misc.BASE64Decoder;
-import sun.misc.BASE64Encoder;
-
 import java.security.Key;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -63,7 +61,7 @@ public class GenerateSecretRsaKey {
      * @throws Exception
      */
     public static byte[] decryptBASE64(String key) throws Exception {
-        return (new BASE64Decoder()).decodeBuffer(key);
+        return Base64.getMimeDecoder().decode(key);
     }
 
     /**
@@ -73,7 +71,7 @@ public class GenerateSecretRsaKey {
      * @throws Exception
      */
     public static String encryptBASE64(byte[] key) throws Exception {
-        return (new BASE64Encoder()).encodeBuffer(key);
+        return Base64.getMimeEncoder().encodeToString(key);
     }
 
     /**

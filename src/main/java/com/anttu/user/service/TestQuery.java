@@ -19,7 +19,11 @@ public interface TestQuery {
 
     List<UserVo> selectBySex(Integer sex);
 
-    UserVo selectByAccount(String name);
+    UserVo selectByAccount(String account);
+
+    UserVo attackLogin(String account, String password);
+
+    UserVo login(String account, String password);
 
     boolean insert(UserVo userVo);
 

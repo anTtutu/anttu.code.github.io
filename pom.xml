@@ -9,50 +9,51 @@
 	<description>anttu.code.github.io</description>
 
     <build>
-        <plugins>
-			<!-- 1、springboot打包 -->
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<configuration>
-					<!--设置为true，以便把本地的system的jar也包括进来-->
-					<includeSystemScope>true</includeSystemScope>
-				</configuration>
-			</plugin>
+    	<plugins>
+		<!-- 1、springboot打包 -->
+		<plugin>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-maven-plugin</artifactId>
+			<version>3.2.12</version>
+			<configuration>
+				<!--设置为true，以便把本地的system的jar也包括进来-->
+				<includeSystemScope>true</includeSystemScope>
+			</configuration>
+		</plugin>
 
-			<!--在这里修改版本-->
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-resources-plugin</artifactId>
-				<version>2.4.3</version>
-			</plugin>
-			<!---->
+		<!--在这里修改版本-->
+		<plugin>
+			<groupId>org.apache.maven.plugins</groupId>
+			<artifactId>maven-resources-plugin</artifactId>
+			<version>2.4.3</version>
+		</plugin>
+		<!---->
 
-			<!-- 2、常规maven打包 -->
-			<!--
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                </configuration>
-            </plugin>
-            -->
+		<!-- 2、常规maven打包 -->
+		<plugin>
+			<groupId>org.apache.maven.plugins</groupId>
+			<artifactId>maven-compiler-plugin</artifactId>
+			<version>3.11.0</version>
+			<configuration>
+				<source>1.8</source>
+				<target>1.8</target>
+				<!-- 不使用 release 参数 -->
+			</configuration>
+		</plugin>
 
-			<!-- owasp check CVE 检查依赖包是否有漏洞  command: mvn verify -->
-			<plugin>
-				<groupId>org.owasp</groupId>
-				<artifactId>dependency-check-maven</artifactId>
-				<version>6.5.1</version>
-				<executions>
-					<execution>
-						<goals>
-							<goal>check</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>
+		<!-- owasp check CVE 检查依赖包是否有漏洞  command: mvn verify -->
+		<plugin>
+			<groupId>org.owasp</groupId>
+			<artifactId>dependency-check-maven</artifactId>
+			<version>6.5.1</version>
+			<executions>
+				<execution>
+					<goals>
+						<goal>check</goal>
+					</goals>
+				</execution>
+			</executions>
+		</plugin>
         </plugins>
 
 		<resources>
@@ -160,6 +161,7 @@
 	</repositories>
 
 	<properties>
+		<java.version>1.8</java.version>
 		<springboot.version>2.5.5</springboot.version>
 		<junit.version>4.13.1</junit.version>
 		<commons3.version>3.12.0</commons3.version>
@@ -168,7 +170,7 @@
 		<slf4j.version>1.7.9</slf4j.version>
 		<commons.codec.version>1.10</commons.codec.version>
 		<commons.io.version>2.7</commons.io.version>
-		<commons.imaging.version>1.0-SNAPSHOT</commons.imaging.version>
+		<commons.imaging.version>1.0.0-alpha6</commons.imaging.version>
 		<zxing.version>3.4.1</zxing.version>
 		<jopt.simple.version>5.0.4</jopt.simple.version>
 		<bouncycastle.version>1.68</bouncycastle.version>
@@ -186,20 +188,29 @@
 		<validate.version>2.0.1.Final</validate.version>
 		<hinernate.version>7.0.2.Final</hinernate.version>
 		<mysql.version>8.0.28</mysql.version>
+		<oracle.version>23.5.0.24.07</oracle.version>
+		<postgresql.version>42.7.5</postgresql.version>
+		<sqlserver.version>12.8.1.jre11</sqlserver.version>
+		<sqlite.version>3.46.1.3</sqlite.version>
+		<clickhouse.version>0.7.2</clickhouse.version>
 		<caffeine.version>2.5.5</caffeine.version>
 		<pagehelper.version>5.1.10</pagehelper.version>
 		<pool.version>2.6.2</pool.version>
-		<lombok.version>1.18.16</lombok.version>
+		<lombok.version>1.18.34</lombok.version>
 		<hashids.version>1.0.3</hashids.version>
 		<image.version>2.6.4</image.version>
 		<nanoid.version>jdk6.1</nanoid.version>
 		<ulid.version>5.0.2</ulid.version>
 		<tsid.version>5.0.2</tsid.version>
 		<ksuid.version>4.0.2</ksuid.version>
-        <api.fan.version>1.0.16</api.fan.version>
+		<api.fan.version>1.0.16</api.fan.version>
 		<tiny.pinyin.version>2.0.3.RELEASE</tiny.pinyin.version>
-        <jackson.version>2.11.0</jackson.version>
-	</properties>
+		<jackson.version>2.11.0</jackson.version>
+		<druid.version>1.2.14</druid.version>
+		<springdoc.version>1.6.15</springdoc.version>
+		<spring-framework.version>5.3.39</spring-framework.version>
+		<poi.version>4.1.2</poi.version>
+		</properties>
 
 	<parent>
 		<groupId>org.springframework.boot</groupId>
@@ -410,6 +421,41 @@
 			<version>${mysql.version}</version>
 		</dependency>
 
+		<!-- oracle -->
+		<dependency>
+			<groupId>com.oracle.database.jdbc</groupId>
+			<artifactId>ojdbc11</artifactId>
+			<version>${oracle.version}</version>
+		</dependency>
+
+		<!-- postgresql -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<version>${postgresql.version}</version>
+		</dependency>
+
+		<!-- sqlserver -->
+		<dependency>
+			<groupId>com.microsoft.sqlserver</groupId>
+			<artifactId>mssql-jdbc</artifactId>
+			<version>${sqlserver.version}</version>
+		</dependency>
+
+		<!-- sqlite -->
+		<dependency>
+			<groupId>org.xerial</groupId>
+			<artifactId>sqlite-jdbc</artifactId>
+			<version>${sqlite.version}</version>
+		</dependency>
+
+		<!-- clickhouse -->
+		<dependency>
+			<groupId>com.clickhouse</groupId>
+			<artifactId>clickhouse-jdbc</artifactId>
+			<version>${clickhouse.version}</version>
+		</dependency>
+
 		<!-- 连接池 -->
 		<dependency>
 			<groupId>com.zaxxer</groupId>
@@ -505,6 +551,32 @@
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
 			<version>${jackson.version}</version>
+		</dependency>
+
+		<!-- https://mvnrepository.com/artifact/com.alibaba/druid -->
+		<dependency>
+			<groupId>com.alibaba</groupId>
+			<artifactId>druid</artifactId>
+			<version>${druid.version}</version>
+		</dependency>
+
+		<!-- SpringDoc OpenAPI (Swagger UI) -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-ui</artifactId>
+			<version>${springdoc.version}</version>
+		</dependency>
+
+		<!-- Apache POI for Excel/Word export -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>${poi.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>${poi.version}</version>
 		</dependency>
 
 	</dependencies>

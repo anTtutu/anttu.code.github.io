@@ -1,5 +1,6 @@
 package com.anttu.user.bean;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -10,30 +11,24 @@ import lombok.Data;
  * @author：Anttu
  * @Date：20/8/2021 10:07
  */
+@Schema(description = "用户信息")
 @Data
 public class UserVo {
-    /**
-     * id
-     */
+    @Schema(description = "用户 ID", example = "1")
     private int id;
-    /**
-     * 账号
-     */
+
+    @Schema(description = "账号", example = "admin")
     private String account;
-    /**
-     * 密码
-     */
+
+    @Schema(description = "密码", example = "123456")
     private String password;
-    /**
-     * 名称
-     */
+
+    @Schema(description = "姓名", example = "张三")
     private String name;
-    /**
-     * 性别 0 女 1 男
-     */
+
+    @Schema(description = "性别，0=女，1=男", example = "1", allowableValues = {"0", "1"})
     private int sex;
-    /**
-     * 公司
-     */
+
+    @Schema(description = "公司", example = "Anttu Inc.")
     private String company;
 }

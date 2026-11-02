@@ -1,5 +1,7 @@
 package com.anttu.dynamic.response;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 /**
  * RSA输出参数
  *
@@ -8,9 +10,12 @@ package com.anttu.dynamic.response;
  * @author：Anttu
  * @Date：27/10/2021 21:13
  */
+@Schema(description = "服务端 RSA 密钥响应")
 public class RSAResponse extends BaseResponse {
+    @Schema(description = "服务端 RSA 公钥（Base64 编码），客户端用此加密自身公钥后上传")
     private String serverPublicKey;
 
+    @Schema(description = "服务端 RSA 私钥（仅内部使用，接口不应返回此字段）", hidden = true)
     private String serverPrivateKey;
 
     public static class Builder{

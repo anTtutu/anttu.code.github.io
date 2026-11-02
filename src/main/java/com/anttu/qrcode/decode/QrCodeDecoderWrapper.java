@@ -54,7 +54,8 @@ public class QrCodeDecoderWrapper {
     }
 
     public static void main (String[] args) throws NotFoundException, IOException {
-        String qrcodePath = "/Images/b9e4f1d9-c01f-4d35-a547-b9c92b11d243.png";
+//        String qrcodePath = "/Users/***/Downloads/Images/b9e4f1d9-c01f-4d35-a547-b9c92b11d243.png";
+        String qrcodePath = "/Users/***/Downloads/WechatIMG60501.jpeg";
         System.out.println("解析结果：" + decode(qrcodePath));
     }
 }

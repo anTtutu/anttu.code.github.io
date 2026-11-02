@@ -90,7 +90,12 @@ public class GenerateTextImage {
     }
 
     public static void main(String[] args) throws Exception {
-        String filePath = "examples/star.png";
+        String currentProjectDir = System.getProperty("user.dir");
+        String codeDir = currentProjectDir.substring(0, currentProjectDir.lastIndexOf(File.separator));
+        System.out.println(String.format("currentProjectDir:{%s}, codeDir:{%s}", currentProjectDir, codeDir));
+
+
+        String filePath = "/Users/***/Downloads/Code/GitCode/anttu.code.github.io/examples/star.png";
         // 图片缩放
         BufferedImage bufferedImage = makeSmallImage(filePath);
         // 输出

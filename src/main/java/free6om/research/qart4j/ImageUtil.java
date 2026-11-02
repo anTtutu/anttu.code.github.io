@@ -7,7 +7,6 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import org.apache.commons.imaging.ImageReadException;
 
 import com.google.zxing.common.BitMatrix;
 
@@ -44,7 +43,7 @@ public class ImageUtil
 
     }
 
-    public static BufferedImage loadImage(String filename, int width, int height) throws IOException, ImageReadException
+    public static BufferedImage loadImage(String filename, int width, int height) throws IOException
     {
 
         File file = new File(filename);

@@ -1,5 +1,7 @@
 package com.anttu.dynamic.request;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import javax.validation.constraints.NotNull;
 
 /**
@@ -10,10 +12,9 @@ import javax.validation.constraints.NotNull;
  * @author：Anttu
  * @Date：27/10/2021 21:14
  */
+@Schema(description = "密钥交换请求参数")
 public class KeyRequest {
-    /**
-     * 客户端自己生成的加密后公钥
-     */
+    @Schema(description = "客户端自己生成的公钥，已用服务端 RSA 公钥加密后的 Base64 字符串", required = true)
     @NotNull
     private String clientEncryptPublicKey;
 

@@ -139,5 +139,8 @@ public class MultiPlatformStrongPasswordManagerUtils
         System.out.println(encrypt("123456", "taobao2"));
         System.out.println(encrypt("123456", "jd"));
         System.out.println(encrypt("123456", "suning"));
+        System.out.println(encrypt("wms-gateway-token", "wms-gateway"));
+        System.out.println(encrypt("Winner@2022", "winner"));
+        System.out.println(encrypt("Winner@2022", "db"));
     }
 }

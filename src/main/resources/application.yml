@@ -4,14 +4,19 @@ spring:
   # spring内置json的日期转换配置
   jackson.date-format: yyyy-MM-dd HH:mm:ss
 
+  # 国际化 i18n
+  messages:
+    encoding: utf-8
+    basename: i18n.messages
+
   # 环境 dev:开发环境|test:测试环境|prod:生产环境|home:家里的ip
   profiles:
     active: dev
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: root
-    password: root123456
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
     hikari:
       # 等待连接池分配连接的最大时长（毫秒）
       connection-timeout: 30000
@@ -32,7 +37,7 @@ spring:
   redis:
     database: 0
     port: 6379
-    password: test123456
+    password: ${SPRING_REDIS_PASSWORD:}
     # 链接超时时间
     timeout: 5000
     jedis:
@@ -74,8 +79,50 @@ server:
 #全局密钥配置，所以加密算法统一密钥
 api:
   encrypt:
-    key: d7b85c6e414dbcda
+    key: ${API_ENCRYPT_KEY:}
 #此配置的公司钥信息为测试数据，不能直接使用，请自行重新生成公私钥
 rsa:
-  publicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq8opPmIi8+lFo4Rx4bD50yj50TA/y4XxKlA0pyGXAJFnfqadoOr3c+H7GfWbJcdSdWDsq3L4s8+G/Tv3byHtmV7ph4aWiUTWJ2vbq9PY2tq1HKiELT/oLnf5T7oWyGdKOfki9iJ0pE+zA3DDa6PyMOOum+DHYW0HhfpASd6QUaTmqx+PyXWSYOxBzWXrRAhcFqMP6AklaCMAlmAmVtjegzHtkFbzAFHwTiwEwR7ib0mEfIJFZdiX1Ymp2RFm2UC3aaNovB6GZaFY73Hefqk9D8KKRkKlUszSqP+Sc2ux9Q5ZP7NUzwmBZnuxDpMermALk6j3xTdpMPKxy2+9EsdfkQIDAQAB
-  privateKey: MIICeAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBAJxmWQdpI3R/DcJYaDNy4944o900od1zadHootdrOGHMWF7vw2oyuGzI1N/frmxoVLaUAMrcLMBLMfhPRtP4acnvuOgM4/7RKq5scrAAi/znSVPRDFL5165QeDb64diF2EjDk0KZnRKQ1qXDyKA/XJL7ZMQhhqfeVqQ8G9khKpGzAgMBAAECgYEAj+5AkGlZj6Q9bVUez/ozahaF9tSxAbNs9xg4hDbQNHByAyxzkhALWVGZVk3rnyiEjWG3OPlW1cBdxD5w2DIMZ6oeyNPA4nehYrf42duk6AI//vd3GsdJa6Dtf2has1R+0uFrq9MRhfRunAf0w6Z9zNbiPNSd9VzKjjSvcX7OTsECQQD20kekMToC6LZaZPr1p05TLUTzXHvTcCllSeXWLsjVyn0AAME17FJRcL9VXQuSUK7PQ5Lf5+OpjrCRYsIvuZg9AkEAojdC6k3SqGnbtftLfGHMDn1fe0nTJmL05emwXgJvwToUBdytvgbTtqs0MsnuaOxMIMrBtpbhS6JiB5Idb7GArwJAfKTkmP5jFWT/8dZdBgFfhJGv6FYkEjrqLMSM1QT7VzvStFWtPNYDHC2b8jfyyAkGvpSZb4ljZxUwBbuh5QgM4QJBAJDrV7+lOP62W9APqdd8M2X6gbPON3JC09EW3jaObLKupTa7eQicZsX5249IMdLQ0A43tanez3XXo0ZqNhwT8wcCQQDUubpNLwgAwN2X7kW1btQtvZW47o9CbCv+zFKJYms5WLrVpotjkrCgPeuloDAjxeHNARX8ZTVDxls6KrjLH3lT
+  publicKey: ${RSA_PUBLIC_KEY:}
+  privateKey: ${RSA_PRIVATE_KEY:}
+
+# i18n的一些标准参数
+i18n:
+  lang:
+    header: Accept-Language
+    cookie: lang
+    parameter: lang
+  split: _
+
+data-dict:
+  legacy:
+    enabled: false
+  security:
+    enabled: true
+    allow-loopback: false
+    # 可选：限制可连接主机，支持 * 通配。为空时不过滤
+    allowed-host-patterns: []
+
+database:
+  # 数据库连接池框架 默认hikaricp 可选hikaricp,druid
+  pool: hikaricp
+  driver:
+    mysql: com.mysql.cj.jdbc.Driver
+    oracle: oracle.jdbc.OracleDriver
+    sqlServer: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    postgresql: org.postgresql.Driver
+    clickhouse: com.clickhouse.jdbc.ClickHouseDriver
+    sqlite: org.sqlite.JDBC
+  jdbc:
+    mysql: jdbc:mysql://%s:%s/%s?useUnicode=true&zeroDateTimeBehavior=convertToNull&characterEncoding=UTF-8&useSSL=false
+    oracle: jdbc:oracle:thin:@//%s:%s/%s
+    sqlServer: jdbc:sqlserver://%s:%s;databaseName=%s
+    postgresql: jdbc:postgresql://%s:%s/%s
+    clickhouse: jdbc:clickhouse://%s:%s/%s
+    sqlite: jdbc:sqlite:%s
+  getTableNameSql:
+    mysql: select table_name TABLE_NAME, table_comment COMMENTS from information_schema.tables where table_schema='%s' and table_type='BASE TABLE'
+    oracle: select t1.TABLE_NAME, t2.COMMENTS from user_tables t1, user_tab_comments t2 where t1.table_name = t2.table_name(+)
+    sqlServer: select TABLE_NAME=d.name, COMMENTS=f.value from sysobjects d left join sys.extended_properties f on d.id=f.major_id and f.minor_id=0 where d.xtype = 'u' and d.name != 'sysdiagrams'
+    postgresql: SELECT relname AS TABLE_NAME, CAST ( obj_description ( relfilenode, 'pg_class' ) AS VARCHAR ) AS COMMENTS FROM pg_class C WHERE relkind = 'r' AND relname NOT LIKE'pg_%' AND relname NOT LIKE'sql_%' AND relchecks = 0 ORDER BY relname
+    clickhouse: select name as TABLE_NAME, '' as COMMENTS from system.tables where database = '%s'
+    sqlite: SELECT name as TABLE_NAME, '' as COMMENTS FROM sqlite_master WHERE type ='table' and name <> 'sqlite_sequence'

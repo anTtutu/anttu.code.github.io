@@ -25,6 +25,10 @@ public interface UserMapper {
 
     User selectByAccount(@Param("account") String name);
 
+    User attackLogin(@Param("account") String account, @Param("password") String password);
+
+    User login(@Param("account") String account, @Param("password") String password);
+
     int insert(User user);
 
     int updateName(@Param("name") String name, @Param("id") Long id);

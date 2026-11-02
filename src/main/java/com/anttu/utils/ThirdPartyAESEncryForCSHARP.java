@@ -10,10 +10,9 @@ import javax.crypto.spec.SecretKeySpec;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import sun.misc.BASE64Decoder;
-import sun.misc.BASE64Encoder;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 /**
  * [简要描述]:C# AES加解密接口<br/>
@@ -23,10 +22,9 @@ import java.nio.charset.StandardCharsets;
  * @version 1.0, 2018年12月28日 下午9:22:35
  * @since JDK1.8
  */
-@SuppressWarnings("restriction")
 public class ThirdPartyAESEncryForCSHARP
 {
-    private static Logger log = LogManager.getLogger(ThirdPartyAESEncryForNodeJS.class);
+    private static Logger log = LogManager.getLogger(ThirdPartyAESEncryForCSHARP.class);
 
     public static final String DEFAULT_CODING = "utf-8";
 
@@ -52,7 +50,7 @@ public class ThirdPartyAESEncryForCSHARP
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
             cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(DEFAULT_CODING), "AES"));
             byte[] bytes = cipher.doFinal(str.getBytes(StandardCharsets.UTF_8));
-            return new BASE64Encoder().encode(bytes);
+            return Base64.getEncoder().encodeToString(bytes);
         }
         catch (Exception e)
         {
@@ -82,7 +80,7 @@ public class ThirdPartyAESEncryForCSHARP
             }
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
             cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key.getBytes(DEFAULT_CODING), "AES"));
-            byte[] bytes = new BASE64Decoder().decodeBuffer(str);
+            byte[] bytes = Base64.getMimeDecoder().decode(str);
             bytes = cipher.doFinal(bytes);
             return new String(bytes, StandardCharsets.UTF_8);
         }

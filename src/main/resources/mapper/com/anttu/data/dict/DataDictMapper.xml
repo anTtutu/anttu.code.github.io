@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.anttu.data.dict.mapper.DataDictMapper">
+
+    <!-- Mysql TABLES -->
+    <sql id="MysqlTableList">
+        TABLE_NAME, TABLE_COMMENT
+    </sql>
+    <resultMap id="MysqlTableResultMap" type="com.anttu.data.dict.entity.TableEntity">
+        <result column="TABLE_NAME" property="tableName" jdbcType="VARCHAR"/>
+        <result column="TABLE_COMMENT" property="tableComment" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!-- Mysql COLUMNS -->
+    <sql id="MysqlColumnList">
+        TABLE_NAME, COLUMN_NAME, COLUMN_COMMENT, COLUMN_TYPE, DATA_TYPE, DATA_LENGTH, NUMERIC_PRECISION, NUMERIC_SCALE, NULLABLE, COLUMN_DEFAULT, EXTRA_INFO, COLUMN_KEY
+    </sql>
+    <resultMap id="MysqlColumnResultMap" type="com.anttu.data.dict.entity.ColumnEntity">
+        <result column="TABLE_NAME" property="tableName" jdbcType="VARCHAR"/>
+        <result column="COLUMN_NAME" property="columnName" jdbcType="VARCHAR"/>
+        <result column="COLUMN_COMMENT" property="columnComment" jdbcType="VARCHAR"/>
+        <result column="COLUMN_TYPE" property="columnType" jdbcType="VARCHAR"/>
+        <result column="DATA_TYPE" property="dataType" jdbcType="VARCHAR"/>
+        <result column="DATA_LENGTH" property="dataLength" jdbcType="VARCHAR"/>
+        <result column="NUMERIC_PRECISION" property="numericPrecision" jdbcType="VARCHAR"/>
+        <result column="NUMERIC_SCALE" property="numericScale" jdbcType="VARCHAR"/>
+        <result column="NULLABLE" property="nullable" jdbcType="VARCHAR"/>
+        <result column="COLUMN_DEFAULT" property="columnDefault" jdbcType="VARCHAR"/>
+        <result column="EXTRA_INFO" property="extraInfo" jdbcType="VARCHAR"/>
+        <result column="COLUMN_KEY" property="columnType" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!-- Mysql TABLES Query -->
+    <select id="mysqlTableQuery" resultMap="MysqlTableResultMap">
+        SELECT
+            <include refid="MysqlTableList"/>
+        FROM
+            information_schema.TABLES t
+        WHERE
+            TABLE_SCHEMA = (SELECT DATABASE());
+    </select>
+
+    <!-- Mysql COLUMNS Query -->
+    <select id="mysqlColumnQuery" resultMap="MysqlColumnResultMap">
+        SELECT
+            <include refid="MysqlColumnList"/>
+        FROM
+            information_schema.COLUMNS t
+        WHERE
+            TABLE_SCHEMA = (SELECT DATABASE());
+    </select>
+
+</mapper>

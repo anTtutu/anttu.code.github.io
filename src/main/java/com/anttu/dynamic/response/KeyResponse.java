@@ -1,5 +1,7 @@
 package com.anttu.dynamic.response;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 /**
  * 私钥输出参数
  *
@@ -8,10 +10,9 @@ package com.anttu.dynamic.response;
  * @author：Anttu
  * @Date：27/10/2021 21:11
  */
+@Schema(description = "密钥交换响应结果")
 public class KeyResponse extends BaseResponse {
-    /**
-     * 整个系统所有加密算法共用的密钥
-     */
+    @Schema(description = "系统对称加密密钥，已用客户端公钥加密，客户端用自身私钥解密后使用")
     private String key;
 
     public static class Builder{

@@ -1,9 +1,12 @@
 /bin/
 /target/
+.idea
 /.settings
 /.project
 /.classpath
 /*.iml
-/rebel.xml
-/LocalMainPwdHuami.java
-/TikTokKit.java
+**/rebel.xml
+**/Test.java
+*LocalMainPwdHuami.java
+*TikTokKit.java
+*CLAUDE.local.md

@@ -1,5 +1,7 @@
 package com.anttu.dynamic.util;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.io.Serializable;
 
 import com.anttu.dynamic.response.BaseResponse;
@@ -12,20 +14,15 @@ import com.anttu.dynamic.response.BaseResponse;
  * @author：Anttu
  * @Date：27/10/2021 21:19
  */
+@Schema(description = "通用单体响应包装")
 public class SingleResult<T> implements Serializable {
-    /**
-     * 返回处理code，包括模块代码以及功能代码等信息，默认为0。
-     */
+    @Schema(description = "响应码，0 或 200=成功，500=失败", example = "200")
     private int code = 0;
 
-    /**
-     * 返回处理状态说明，描述。
-     */
+    @Schema(description = "响应描述信息", example = "Success")
     private String message;
 
-    /**
-     * 返回的业务数据。
-     */
+    @Schema(description = "响应业务数据")
     private T data;
 
     /**

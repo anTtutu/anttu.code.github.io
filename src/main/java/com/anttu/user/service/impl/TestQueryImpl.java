@@ -58,10 +58,10 @@ public class TestQueryImpl implements TestQuery {
         return userMapper.selectBySex(sex);
     }
 
-    @Cacheable(key = "#name", sync = true)
+//    @Cacheable(key = "#name", sync = true)
     @Override
-    public UserVo selectByAccount(String name) {
-        User user = userMapper.selectByAccount(name);
+    public UserVo selectByAccount(String account) {
+        User user = userMapper.selectByAccount(account);
 
         UserVo userVo = new UserVo();
         userVo.setId(user.getId());
@@ -70,6 +70,26 @@ public class TestQueryImpl implements TestQuery {
         userVo.setName(user.getName());
         userVo.setSex(user.getSex());
         userVo.setCompany(user.getCompany());
+
+        return userVo;
+    }
+
+    @Override
+    public UserVo attackLogin(String account, String password) {
+        User user = userMapper.attackLogin(account, password);
+
+        UserVo userVo = new UserVo();
+        BeanUtils.copyProperties(user, userVo);
+
+        return userVo;
+    }
+
+    @Override
+    public UserVo login(String account, String password) {
+        User user = userMapper.login(account, password);
+
+        UserVo userVo = new UserVo();
+        BeanUtils.copyProperties(user, userVo);
 
         return userVo;
     }

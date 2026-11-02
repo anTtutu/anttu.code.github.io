@@ -1,8 +1,7 @@
 package com.anttu.dynamic.response;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  * 描述
@@ -12,19 +11,16 @@ import lombok.Setter;
  * @author：Anttu
  * @Date：2/11/2021 10:23
  */
+@Schema(description = "通用响应结果")
 @Data
 public class AppResponse extends BaseResponse {
-    /**
-     * 返回码
-     */
+    @Schema(description = "响应码，200=成功", example = "200")
     private int Code;
-    /**
-     * 返回信息
-     */
+
+    @Schema(description = "响应信息", example = "Success")
     private String msg;
-    /**
-     * 返回数据，可能为空
-     */
+
+    @Schema(description = "响应数据，具体类型取决于接口")
     private Object data;
 
     /**

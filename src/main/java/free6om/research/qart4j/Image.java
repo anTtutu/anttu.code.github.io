@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Random;
 
-import org.apache.commons.imaging.ImageReadException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -48,7 +47,7 @@ public class Image
     }
 
     public Image(int[][] target, int dx, int dy, String URL, int version, int mask, int rotation, boolean randControl,
-            long seed, boolean dither, boolean onlyDataBits, boolean saveControl) throws IOException, ImageReadException
+            long seed, boolean dither, boolean onlyDataBits, boolean saveControl) throws IOException
     {
         this.target = target;
         this.dx = dx;

@@ -1,9 +1,7 @@
 package com.anttu.utils;
 
-import sun.misc.BASE64Decoder;
-import sun.misc.BASE64Encoder;
-
 import java.io.*;
+import java.util.Base64;
 
 /**
  * 描述
@@ -30,15 +28,13 @@ public class Image2Base64Utils
         byte[] data;
         // 返回Base64编码过的字节数组字符串
         String encode = null;
-        // 对字节数组Base64编码
-        BASE64Encoder encoder = new BASE64Encoder();
         try
         {
             // 读取图片字节数组
             in = new FileInputStream(imgFile);
             data = new byte[in.available()];
             in.read(data);
-            encode = encoder.encode(data);
+            encode = Base64.getEncoder().encodeToString(data);
         }
         catch (IOException e)
         {
@@ -75,13 +71,12 @@ public class Image2Base64Utils
             // 图像数据为空
             return false;
         }
-        BASE64Decoder decoder = new BASE64Decoder();
         OutputStream out = null;
         try
         {
             out = new FileOutputStream(imgFilePath);
             // Base64解码
-            byte[] b = decoder.decodeBuffer(imgData);
+            byte[] b = Base64.getMimeDecoder().decode(imgData);
             for (int i = 0; i < b.length; ++i)
             {
                 if (b[i] < 0)
